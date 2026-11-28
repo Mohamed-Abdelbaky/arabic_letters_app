@@ -3,9 +3,17 @@ include ':app'
 def localPropertiesFile = new File(rootProject.projectDir, 'local.properties')
 def properties = new Properties()
 
-localPropertiesFile.withReader { 'UTF-8' } { reader -> properties.load(reader) }
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        properties.load(reader)
+    }
+}
 
 def flutterSdkPath = properties.getProperty('flutter.sdk')
-def flutterPluginGradlePath = new File(flutterSdkPath, 'packages/flutter_tools/gradle/flutter_plugin_gradle.gradle')
+if (flutterSdkPath == null) {
+    flutterSdkPath = System.getenv("FLUTTER_ROOT")
+}
 
-apply from: flutterPluginGradlePath
+if (flutterSdkPath != null) {
+    apply from: "$flutterSdkPath/packages/flutter_tools/gradle/flutter_plugin_gradle.gradle"
+}
