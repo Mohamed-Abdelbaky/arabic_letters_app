@@ -23,7 +23,7 @@ workflows:
           flutter create --platforms=android --project-name arabic_letters_app --org com.arabic.letters.tracing /tmp/fresh_project
 
           echo "Copying our Dart code, assets, and pubspec..."
-          rm -rf /tmp/fresh_project/lib
+          rm -rf /tmp/fresh_project/lib /tmp/fresh_project/assets
           cp -r lib /tmp/fresh_project/lib
           cp -r assets /tmp/fresh_project/assets
           cp pubspec.yaml /tmp/fresh_project/pubspec.yaml

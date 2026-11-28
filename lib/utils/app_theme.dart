@@ -117,7 +117,7 @@ class AppTheme {
         ),
       ),
 
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: cardColor,
         elevation: 4,
         shape: RoundedRectangleBorder(
@@ -159,7 +159,7 @@ class AppTheme {
         shape: CircleBorder(),
       ),
 
-      dialogTheme: DialogThemeData(
+      dialogTheme: DialogTheme(
         backgroundColor: cardColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
@@ -243,7 +243,7 @@ class AppTheme {
         ),
       ),
 
-      cardTheme: CardThemeData(
+      cardTheme: CardTheme(
         color: const Color(0xFF16213E),
         elevation: 4,
         shape: RoundedRectangleBorder(
