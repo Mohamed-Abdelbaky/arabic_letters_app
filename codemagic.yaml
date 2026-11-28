@@ -22,4 +22,4 @@ workflows:
     publishing:
       email:
         recipients:
-          - $EMAIL
+          - mohamed.abdelbaky.abdelfattah@gmail.com
