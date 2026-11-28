@@ -1,0 +1,11 @@
+include ':app'
+
+def localPropertiesFile = new File(rootProject.projectDir, 'local.properties')
+def properties = new Properties()
+
+localPropertiesFile.withReader { 'UTF-8' } { reader -> properties.load(reader) }
+
+def flutterSdkPath = properties.getProperty('flutter.sdk')
+def flutterPluginGradlePath = new File(flutterSdkPath, 'packages/flutter_tools/gradle/flutter_plugin_gradle.gradle')
+
+apply from: flutterPluginGradlePath
