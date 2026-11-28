@@ -7,6 +7,7 @@ workflows:
       groups:
         - flutter
         - android
+      flutter: 3.19.6
     triggering:
       events:
         - push
