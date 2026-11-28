@@ -16,16 +16,22 @@ workflows:
     scripts:
       - name: Install dependencies
         script: flutter pub get
-      - name: Download Gradle Wrapper JAR
+      - name: Regenerate Android project with fresh Gradle wrapper
         script: |
-          curl -L -o android/gradle/wrapper/gradle-wrapper.jar https://services.gradle.org/distributions/gradle-7.5-bin.zip --fail --silent --show-error || true
-          if [ ! -f android/gradle/wrapper/gradle-wrapper.jar ]; then
-            mkdir -p android/gradle/wrapper
-            curl -L -o /tmp/gradle-wrapper.zip https://services.gradle.org/distributions/gradle-7.5-bin.zip
-            unzip -o /tmp/gradle-wrapper.zip -d /tmp/gradle-extract
-            cp /tmp/gradle-extract/gradle-7.5/lib/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
-          fi
+          set -e
+          echo "Creating fresh Android project to get proper Gradle wrapper..."
+          flutter create --platforms=android --project-name arabic_letters_app --org com.arabic.letters.tracing /tmp/fresh_android
+
+          echo "Copying fresh Gradle wrapper files..."
+          cp -f /tmp/fresh_android/android/gradlew android/gradlew
+          cp -f /tmp/fresh_android/android/gradlew.bat android/gradlew.bat
+          cp -f /tmp/fresh_android/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
+          cp -f /tmp/fresh_android/android/gradle/wrapper/gradle-wrapper.properties android/gradle/wrapper/gradle-wrapper.properties
+
           chmod +x android/gradlew
+
+          echo "Verifying copied files:"
+          ls -la android/gradlew android/gradlew.bat android/gradle/wrapper/
       - name: Build APK
         script: flutter build apk --release
     artifacts:
