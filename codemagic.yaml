@@ -1,0 +1,25 @@
+workflows:
+  arabic-letters-android:
+    name: Arabic Letters - Android APK
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      groups:
+        - flutter
+        - android
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+    scripts:
+      - name: Install dependencies
+        script: flutter pub get
+      - name: Build APK
+        script: flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+    publishing:
+      email:
+        recipients:
+          - $EMAIL
