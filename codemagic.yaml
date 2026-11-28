@@ -14,6 +14,8 @@ workflows:
       branch_patterns:
         - pattern: main
     scripts:
+      - name: Generate missing Android Gradle files
+        script: flutter create .
       - name: Install dependencies
         script: flutter pub get
       - name: Build APK
